@@ -5,10 +5,10 @@ import java.sql.DriverManager;
 import java.sql.SQLException;
 
 public class MySQL {
-    private static final String HOST = "ec2-54-226-141-221.compute-1.amazonaws.com";
+    private static final String HOST = "host";
     private static final String ESQUEMA = "tallermecanico";
     private static final String USUARIO = "taller";
-    private static final String CONTRASENA = "rootdam2";
+    private static final String CONTRASENA = "contraseña";
     private static Connection conexion;
 
     public static Connection getConexion() {
