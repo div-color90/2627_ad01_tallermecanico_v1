@@ -102,18 +102,18 @@ public class ModeloCascada implements Modelo {
 
     @Override
     public void borrar(Cliente cliente) throws TallerMecanicoExcepcion {
-        List<Trabajo> trabajosCliente = trabajos.get(cliente);
-        for (Trabajo trabajo : trabajosCliente) {
-            trabajos.borrar(trabajo);
+        Objects.requireNonNull(cliente, "No se puede borrar un cliente nulo.");
+        if (!trabajos.get(cliente).isEmpty()) {
+            throw new TallerMecanicoExcepcion("No se puede borrar el cliente porque tiene trabajos.");
         }
         clientes.borrar(cliente);
     }
 
     @Override
     public void borrar(Vehiculo vehiculo) throws TallerMecanicoExcepcion {
-        List<Trabajo> trabajosVehiculo = trabajos.get(vehiculo);
-        for (Trabajo trabajo : trabajosVehiculo) {
-            trabajos.borrar(trabajo);
+        Objects.requireNonNull(vehiculo, "No se puede borrar un vehículo nulo.");
+        if (!trabajos.get(vehiculo).isEmpty()) {
+            throw new TallerMecanicoExcepcion("No se puede borrar el vehículo porque tiene trabajos.");
         }
         vehiculos.borrar(vehiculo);
     }
