@@ -8,7 +8,7 @@ public class MySQL {
     private static final String HOST = "host";
     private static final String ESQUEMA = "tallermecanico";
     private static final String USUARIO = "taller";
-    private static final String CONTRASENA = "contraseña";
+    private static final String CONTRASENA = "passw";
     private static Connection conexion;
 
     public static Connection getConexion() {
