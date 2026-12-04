@@ -164,7 +164,7 @@ public class Trabajos implements ITrabajos {
     @Override
     public void insertar(Trabajo trabajo) throws TallerMecanicoExcepcion {
         Objects.requireNonNull(trabajo, "No se puede insertar un trabajo nulo.");
-        comprobarTrabajo(get(), trabajo.getCliente(), trabajo.getVehiculo(), trabajo.getFechaInicio());
+        comprobarTrabajo(trabajo.getCliente(), trabajo.getVehiculo(), trabajo.getFechaInicio());
         try (PreparedStatement sentencia = conexion.prepareStatement(SQL_INSERTAR)) {
             sentencia.setString(1, TipoTrabajo.get(trabajo).name());
             sentencia.setString(2, trabajo.getCliente().getDni());
@@ -179,8 +179,8 @@ public class Trabajos implements ITrabajos {
         }
     }
 
-    private void comprobarTrabajo(List<Trabajo> trabajos, Cliente cliente, Vehiculo vehiculo, LocalDate fechaInicio) throws TallerMecanicoExcepcion {
-        for (Trabajo trabajo : trabajos) {
+    private void comprobarTrabajo(Cliente cliente, Vehiculo vehiculo, LocalDate fechaInicio) throws TallerMecanicoExcepcion {
+        for (Trabajo trabajo : get()) {
             if (!trabajo.estaCerrado()) {
                 if (trabajo.getCliente().equals(cliente)) {
                     throw new TallerMecanicoExcepcion("El cliente tiene otro trabajo en curso.");

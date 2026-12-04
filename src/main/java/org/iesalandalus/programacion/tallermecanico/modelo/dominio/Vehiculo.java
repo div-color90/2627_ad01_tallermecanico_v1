@@ -5,7 +5,7 @@ import java.util.Objects;
 public record Vehiculo(String marca, String modelo, String matricula) {
 	
 	public static final String ER_MARCA = "[A-Z][a-z]+(?:[- ]?[A-Z][a-z]+)?|[A-Z]+";
-	public static final String ER_MATRICULA = "\\d{4}[^\\W_AEIOUa-z]{3}";
+    public static final String ER_MATRICULA = "\\d{4}[BCDFGHJKLMNPRSTVWXYZ]{3}";
 	
 	public Vehiculo {
 		validarMarca(marca);
